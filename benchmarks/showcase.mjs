@@ -164,6 +164,9 @@ try {
 } finally {
   await browser?.close();
   for (const server of servers) server.stop();
-  if (createServer) try { process.kill(-createServer.pid); } catch {}
+  if (createServer) try {
+    if (process.platform === 'win32') createServer.kill();
+    else process.kill(-createServer.pid);
+  } catch {}
   fs.rmSync(scratch, { recursive: true, force: true });
 }
