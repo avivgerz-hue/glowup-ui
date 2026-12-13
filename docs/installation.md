@@ -16,11 +16,11 @@ Windows PowerShell: the first install command works with `npx.cmd` in place of `
 
 ## Confirm installation, then load the skill
 
-Choose one installer and one intended scope. Our CLI defaults to **user** scope when omitted; the standard CLI defaults to **project** scope. The commands above explicitly use project installation. Project entry points include the manual Grok Build option below.
+Choose one installer and one intended scope. Our CLI defaults to **user** scope when omitted; the standard CLI defaults to **project** scope. The commands above explicitly use project installation. Project entry points include the project-local Grok Build option below.
 
 | Host | Our installer / standard CLI agent | Installed file | Explicit request in the host |
 |---|---|---|---|
-| [Grok Build](../README.md#grok-build) | Manual copy of the complete `skills/glowup-ui/` folder | `.grok/skills/glowup-ui/SKILL.md` | Look for `/glowup-ui` in the terminal. Activation is unverified. |
+| [Grok Build](../README.md#grok-build) | `node scripts/install-grok.mjs [--window] <project>` | `.grok/skills/glowup-ui/SKILL.md` or `.agents/skills/glowup-ui/SKILL.md` with `--window` | Look for `/glowup-ui` in the terminal. Activation is unverified. |
 | Claude Code | `claude` / `claude-code` | `.claude/skills/glowup-ui/SKILL.md` | `/glowup-ui` followed by your task; plugin names may differ |
 | Codex | `codex` / `codex` | `.agents/skills/glowup-ui/SKILL.md` | `$glowup-ui` followed by your task |
 | OpenCode | `opencode` / `opencode` | `.agents/skills/glowup-ui/SKILL.md` | Ask its native `skill` tool to load `glowup-ui`; no universal slash command is assumed |
