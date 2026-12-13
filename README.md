@@ -7,7 +7,7 @@
 
 **UI redesign with preservation checks.** Glowup UI is an MIT-licensed Agent Skill for AI coding agents. It focuses on improving composition, typography, navigation and shared components in existing web apps while retaining routes, content, data and behavior. It also supports new apps (**CREATE**) and focused polish (**REFINE**).
 
-**Grok Build — planned integration; compatibility has not yet been verified.**
+**[Grok Build](#grok-build)** · Refine an existing interface with a manually installed terminal skill.
 
 Use it with Claude Code, Codex, OpenCode or GitHub Copilot through one canonical skill. Installation is tested; native activation and a comparative design-quality advantage remain unverified. [Compatibility and evidence →](docs/compatibility.md)
 
@@ -101,11 +101,24 @@ An existing app keeps its framework and working logic. The agent is instructed t
 
 | Agent | Installer selection | Explicit request | Evidence |
 |---|---|---|---|
+| [**Grok Build**](#grok-build) | Manual folder copy | `/glowup-ui` | Copy checked, activation unverified |
 | Claude Code | `--agent claude` | `/glowup-ui` | Installer tested |
 | OpenAI Codex | `--agent codex` | `$glowup-ui` | Installer tested |
 | OpenCode, Gemini CLI, Copilot, VS Code, Pi, Vibe, Goose, Roo | [Selections and paths](docs/compatibility.md) | Host-specific | Installer tested; runtime varies |
 
 One canonical skill, no separate prompt forks. **Installation and discovery are not proof of full instruction loading.** Current authenticated native activation and a controlled design-quality advantage remain unverified. Antigravity and other unverified hosts have no guessed aliases. [Full compatibility and limits](docs/compatibility.md) · [Verify activation](docs/ACTIVATION-DEBUG.md).
+
+### Grok Build
+
+Copy the entire [`skills/glowup-ui/`](skills/glowup-ui/) folder to `.grok/skills/glowup-ui/` in your app. Keep the references, assets and scripts together. Review the files before replacing an existing copy.
+
+Start a fresh [Grok Build terminal session](https://docs.grok.com/build/features/skills-plugins-marketplaces) at the project root. Look for `/glowup-ui` in the command list and try this request.
+
+```text
+/glowup-ui Refine the settings page hierarchy. Preserve routes, labels, keyboard navigation and save behavior.
+```
+
+The project copy was checked against the source. Loading and execution in Grok Build remain unverified.
 
 ## Build with us
 
