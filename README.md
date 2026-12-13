@@ -7,7 +7,7 @@
 
 **UI redesign with preservation checks.** Glowup UI is an MIT-licensed Agent Skill for AI coding agents. It focuses on improving composition, typography, navigation and shared components in existing web apps while retaining routes, content, data and behavior. It also supports new apps (**CREATE**) and focused polish (**REFINE**).
 
-**[Grok Build](#grok-build)** · Refine an existing interface with a manually installed terminal skill.
+**[Grok Build](#grok-build)** · Refine an existing interface in the terminal or Agents Window.
 
 Use it with Claude Code, Codex, OpenCode or GitHub Copilot through one canonical skill. Installation is tested; native activation and a comparative design-quality advantage remain unverified. [Compatibility and evidence →](docs/compatibility.md)
 
@@ -101,7 +101,7 @@ An existing app keeps its framework and working logic. The agent is instructed t
 
 | Agent | Installer selection | Explicit request | Evidence |
 |---|---|---|---|
-| [**Grok Build**](#grok-build) | Manual folder copy | `/glowup-ui` | Copy checked, activation unverified |
+| [**Grok Build**](#grok-build) | `scripts/install-grok.mjs` | `/glowup-ui` | Copy checked, activation unverified |
 | Claude Code | `--agent claude` | `/glowup-ui` | Installer tested |
 | OpenAI Codex | `--agent codex` | `$glowup-ui` | Installer tested |
 | OpenCode, Gemini CLI, Copilot, VS Code, Pi, Vibe, Goose, Roo | [Selections and paths](docs/compatibility.md) | Host-specific | Installer tested; runtime varies |
@@ -110,15 +110,25 @@ One canonical skill, no separate prompt forks. **Installation and discovery are 
 
 ### Grok Build
 
-Copy the entire [`skills/glowup-ui/`](skills/glowup-ui/) folder to `.grok/skills/glowup-ui/` in your app. Keep the references, assets and scripts together. Review the files before replacing an existing copy.
+From a checkout of [this repository](https://github.com/avivgerz-hue/glowup-ui), run the installer with Node.js 20+ and the path to your existing app. Choose the surface you use.
 
-Start a fresh [Grok Build terminal session](https://docs.grok.com/build/features/skills-plugins-marketplaces) at the project root. Look for `/glowup-ui` in the command list and try this request.
+```sh
+# Terminal UI
+node scripts/install-grok.mjs "/path/to/app"
+
+# Agents Window
+node scripts/install-grok.mjs --window "/path/to/app"
+```
+
+The [Terminal UI](https://docs.grok.com/build/features/skills-plugins-marketplaces) reads `.grok/skills/glowup-ui/`. The [Agents Window](https://docs.grok.com/build/agents-window/skills) reads `.agents/skills/glowup-ui/`, a path shared with other agents. The installer includes the full skill folder with references, assets and scripts.
+
+Add `--check` to either command to verify an installation without writing files. A matching copy is safe to reinstall. If the contents differ, review the existing directory before moving it aside. Open a new session in the app root and look for `/glowup-ui` in the slash menu. Try this request.
 
 ```text
 /glowup-ui Refine the settings page hierarchy. Preserve routes, labels, keyboard navigation and save behavior.
 ```
 
-The project copy was checked against the source. Loading and execution in Grok Build remain unverified.
+Run `node --test scripts/test-grok.mjs` to check both installation paths and conflict handling offline. Live Grok Build activation and execution remain unverified.
 
 ## Build with us
 
